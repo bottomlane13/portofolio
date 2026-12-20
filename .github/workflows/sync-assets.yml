@@ -1,0 +1,61 @@
+name: Sync Assets Manifest
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'assets/dark-art/**'
+      - 'assets/logo/**'
+      - 'assets/graphic/**'
+      - 'assets/animation/**'
+      - 'assets/captions.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build manifest.json preserving metadata
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("assets")
+          dirs = ["dark-art", "logo", "graphic", "animation"]
+          exts = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".mp4", ".webm", ".mov"}
+          manifest_path = root / "manifest.json"
+          captions_path = root / "captions.json"
+          old_manifest = {}
+          if manifest_path.exists():
+              try: old_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+              except Exception: old_manifest = {}
+          old_meta = {}
+          if isinstance(old_manifest.get("meta"), dict): old_meta.update(old_manifest["meta"])
+          if isinstance(old_manifest.get("items"), dict): old_meta.update(old_manifest["items"])
+          if captions_path.exists():
+              try:
+                  cap = json.loads(captions_path.read_text(encoding="utf-8"))
+                  if isinstance(cap, dict):
+                      for k, v in cap.items():
+                          if isinstance(v, dict): old_meta[k] = {**old_meta.get(k, {}), **v}
+              except Exception: pass
+          files = []
+          for d in dirs:
+              folder = root / d
+              if not folder.exists(): continue
+              for p in sorted(folder.rglob("*")):
+                  if p.is_file() and p.suffix.lower() in exts:
+                      files.append(p.as_posix())
+          meta = {rel: old_meta[rel] for rel in files if rel in old_meta and isinstance(old_meta[rel], dict)}
+          manifest_path.write_text(json.dumps({"files": files, "meta": meta}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          PY
+      - name: Commit if manifest changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/manifest.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: sync assets/manifest.json"
+            git push
+          fi
