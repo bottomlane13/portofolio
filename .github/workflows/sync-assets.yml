@@ -1,0 +1,44 @@
+name: Sync Assets Manifest
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'assets/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate assets/manifest.json from subfolders
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          base = "assets"
+          files = []
+          if os.path.isdir(base):
+              for root, _, names in os.walk(base):
+                  for name in sorted(names):
+                      if name == "manifest.json":
+                          continue
+                      if re.search(r"\.(jpe?g|png|webp|gif|mp4|webm|mov)$", name, re.I):
+                          rel = os.path.join(root, name).replace("\\", "/")
+                          files.append(rel)
+          files.sort(reverse=True)
+          with open(os.path.join(base, "manifest.json"), "w", encoding="utf-8") as f:
+              json.dump({"files": files}, f, indent=2)
+          PY
+      - name: Commit manifest if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/manifest.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: sync assets subfolders manifest"
+            git push
+          fi
