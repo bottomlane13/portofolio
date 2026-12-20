@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Katalog — Portofolio</title>
+  <style>
+    :root { --bg:#0c0c0e; --panel:#151519; --line:#2a2a32; --text:#f3f3f5; --muted:#a1a1ad; --accent:#d82336; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); padding:24px; }
+    .wrap { max-width:1120px; margin:0 auto; }
+    h1 { margin:0 0 6px; font-size:22px; letter-spacing:.04em; text-transform:uppercase; }
+    .sub { color:var(--muted); font-size:13px; margin-bottom:20px; }
+    .grid { display:grid; grid-template-columns:1.1fr .9fr; gap:18px; }
+    @media (max-width:860px){ .grid{ grid-template-columns:1fr; } }
+    .card { background:var(--panel); border:1px solid var(--line); padding:16px; }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    label { display:block; font-size:12px; color:var(--muted); margin:10px 0 4px; text-transform:uppercase; letter-spacing:.05em; }
+    input,select,textarea { width:100%; background:#0d0d10; border:1px solid var(--line); color:var(--text); padding:10px; font-size:14px; font-family:inherit; }
+    textarea { min-height:84px; resize:vertical; }
+    .btns { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    button { border:1px solid var(--line); background:#1e1e25; color:var(--text); padding:9px 13px; font-size:12px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; cursor:pointer; }
+    button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    pre { background:#09090b; border:1px solid var(--line); padding:12px; font-size:12px; overflow:auto; max-height:300px; margin:10px 0 0; }
+    .list { margin-top:14px; display:grid; gap:8px; }
+    .item { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px; border:1px solid var(--line); background:#101014; font-size:13px; }
+    .item small { color:var(--muted); display:block; }
+    .status { font-size:12px; color:#9ae6b4; margin-top:8px; min-height:18px; }
+    .preview-box { margin-top:12px; border:1px solid var(--line); background:#0b0b0e; padding:12px; }
+    .preview-box img,.preview-box video { max-width:100%; max-height:220px; display:block; margin-bottom:10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Admin Katalog Karya</h1>
+    <div class="sub">Kelola metadata karya untuk <code>bottomlane13/portofolio</code>, lalu unduh/salin <code>assets/manifest.json</code> (dan <code>assets/captions.json</code>).</div>
+    <div class="grid">
+      <div class="card">
+        <div class="btns" style="margin-top:0">
+          <button type="button" id="btnLoadLive">Muat manifest.json Live</button>
+          <input type="file" id="fileManifest" accept=".json" style="max-width:240px;padding:6px;" />
+        </div>
+        <form id="workForm">
+          <div class="row">
+            <div>
+              <label>Folder / Kategori</label>
+              <select id="folder">
+                <option value="dark-art">dark-art (Dark Art)</option>
+                <option value="logo">logo (Death Metal Logo)</option>
+                <option value="graphic">graphic (Graphic Design)</option>
+                <option value="animation">animation (Visual Animation)</option>
+              </select>
+            </div>
+            <div><label>Nama File di Folder</label><input id="filename" placeholder="contoh: abyssal-throne.jpg" required /></div>
+          </div>
+          <input type="file" id="mediaPicker" accept="image/*,video/mp4,video/webm,video/quicktime" style="margin-top:8px" />
+          <div class="row">
+            <div><label>Judul Karya</label><input id="title" placeholder="contoh: Abyssal Throne" required /></div>
+            <div><label>Tanggal / Periode</label><input id="date" value="Desember 2026" /></div>
+          </div>
+          <div class="row">
+            <div><label>Badge</label><input id="badge" placeholder="contoh: 300 DPI • PRINT READY" /></div>
+            <div><label>Tags (pisah koma)</label><input id="tags" placeholder="Album Cover, Ink, Surreal" /></div>
+          </div>
+          <label>Deskripsi</label>
+          <textarea id="description" placeholder="Ringkasan konsep, media, ukuran cetak, atau durasi loop..."></textarea>
+          <div class="btns">
+            <button type="submit" class="primary" id="btnSave">Tambah / Update Karya</button>
+            <button type="button" id="btnReset">Bersihkan Form</button>
+          </div>
+        </form>
+        <div class="preview-box">
+          <div style="font-size:12px;color:var(--muted)">Preview lokal (tidak ikut ter-upload):</div>
+          <div id="previewMedia" style="margin-top:8px;"></div>
+          <div id="previewText" style="font-size:13px;"></div>
+        </div>
+        <div class="status" id="status"></div>
+      </div>
+      <div class="card">
+        <strong>Daftar Karya (sinkron dengan manifest.json)</strong>
+        <div class="list" id="workList"></div>
+        <label style="margin-top:16px">Output assets/manifest.json</label>
+        <pre id="outManifest"></pre>
+        <div class="btns">
+          <button type="button" id="copyManifest">Salin manifest.json</button>
+          <button type="button" id="dlManifest">Unduh manifest.json</button>
+        </div>
+        <label style="margin-top:16px">Output assets/captions.json (opsional)</label>
+        <pre id="outCaptions"></pre>
+        <div class="btns">
+          <button type="button" id="copyCaptions">Salin captions.json</button>
+          <button type="button" id="dlCaptions">Unduh captions.json</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="config/site-config.js"></script>
+  <script>
+    const LIVE_MANIFEST_URL = (window.SITE_CONFIG && window.SITE_CONFIG.liveManifestUrl) || "https://bottomlane13.github.io/portofolio/assets/manifest.json";
+    let entries = [], editIndex = -1, objectUrl = "";
+    const $ = (id) => document.getElementById(id);
+    const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (m) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+    const setStatus = (msg, err=false) => { $("status").textContent = msg; $("status").style.color = err ? "#f87171" : "#9ae6b4"; };
+    const slugTitle = (p) => p.split("/").pop().replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+    const normalizePath = (folder, filename) => { const c = filename.trim().replace(/^\/+/, ""); return c.startsWith("assets/") ? c : `assets/${folder}/${c}`; };
+    function parseManifestJson(data) {
+      const files = Array.isArray(data.files) ? data.files : [];
+      const metaMap = data.meta && typeof data.meta === "object" ? data.meta : {};
+      const itemsMap = data.items && typeof data.items === "object" ? data.items : {};
+      entries = files.map((path) => {
+        const m = itemsMap[path] || metaMap[path] || {};
+        return { path, meta: { title: m.title || slugTitle(path), date: m.date || "Desember 2026", badge: m.badge || "", tags: Array.isArray(m.tags) ? m.tags : [], description: m.description || "" } };
+      });
+      renderAll();
+    }
+    function buildManifestObject() {
+      const files = entries.map((e) => e.path);
+      const meta = {};
+      entries.forEach((e) => { meta[e.path] = e.meta; });
+      return { files, meta };
+    }
+    function renderPreview() {
+      const t = $("title").value.trim() || "Judul Karya", d = $("date").value.trim(), b = $("badge").value.trim(), desc = $("description").value.trim();
+      $("previewText").innerHTML = `<strong>${escapeHtml(t)}</strong>${b ? `<span style="margin-left:6px;font-size:11px;background:#d82336;padding:2px 6px;">${escapeHtml(b)}</span>` : ""}<div style="color:#a1a1ad;font-size:12px;margin:4px 0;">${escapeHtml(d)}</div><div>${escapeHtml(desc)}</div>`;
+    }
+    function renderAll() {
+      const list = $("workList"); list.innerHTML = "";
+      entries.forEach((entry, idx) => {
+        const div = document.createElement("div"); div.className = "item";
+        div.innerHTML = `<div><strong>${escapeHtml(entry.meta.title || slugTitle(entry.path))}</strong><small>${escapeHtml(entry.path)} • ${escapeHtml(entry.meta.date || "")}</small></div><div style="display:flex;gap:6px;"><button type="button" data-edit="${idx}">Edit</button><button type="button" data-del="${idx}">Hapus</button></div>`;
+        list.appendChild(div);
+      });
+      const mo = buildManifestObject();
+      $("outManifest").textContent = JSON.stringify(mo, null, 2);
+      $("outCaptions").textContent = JSON.stringify(mo.meta, null, 2);
+      renderPreview();
+    }
+    $("workList").addEventListener("click", (e) => {
+      const ei = e.target.getAttribute("data-edit"), di = e.target.getAttribute("data-del");
+      if (ei !== null) {
+        const i = Number(ei), item = entries[i]; editIndex = i;
+        const parts = item.path.split("/");
+        if (parts.length >= 3 && ["dark-art","logo","graphic","animation"].includes(parts[1])) { $("folder").value = parts[1]; $("filename").value = parts.slice(2).join("/"); }
+        else $("filename").value = item.path;
+        $("title").value = item.meta.title || ""; $("date").value = item.meta.date || ""; $("badge").value = item.meta.badge || "";
+        $("tags").value = (item.meta.tags || []).join(", "); $("description").value = item.meta.description || "";
+        $("btnSave").textContent = "Simpan Perubahan"; renderPreview();
+      }
+      if (di !== null) { entries.splice(Number(di), 1); if (editIndex === Number(di)) editIndex = -1; renderAll(); }
+    });
+    $("mediaPicker").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      $("filename").value = file.name; if (!$("title").value.trim()) $("title").value = slugTitle(file.name);
+      if (objectUrl) URL.revokeObjectURL(objectUrl); objectUrl = URL.createObjectURL(file);
+      $("previewMedia").innerHTML = file.type.startsWith("video/") ? `<video src="${objectUrl}" controls muted loop></video>` : `<img src="${objectUrl}" alt="preview" />`;
+      renderPreview();
+    });
+    ["title","date","badge","description"].forEach((id) => $(id).addEventListener("input", renderPreview));
+    $("workForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const path = normalizePath($("folder").value, $("filename").value);
+      const meta = { title: $("title").value.trim() || slugTitle(path), date: $("date").value.trim() || "Desember 2026", badge: $("badge").value.trim(), tags: $("tags").value.split(",").map((t) => t.trim()).filter(Boolean), description: $("description").value.trim() };
+      if (editIndex >= 0) { entries[editIndex] = { path, meta }; editIndex = -1; $("btnSave").textContent = "Tambah / Update Karya"; setStatus(`Diperbarui: ${path}`); }
+      else { const ex = entries.findIndex((x) => x.path === path); if (ex >= 0) entries[ex] = { path, meta }; else entries.push({ path, meta }); setStatus(`Ditambahkan: ${path}`); }
+      renderAll();
+    });
+    $("btnReset").addEventListener("click", () => { editIndex = -1; $("btnSave").textContent = "Tambah / Update Karya"; $("workForm").reset(); $("date").value = "Desember 2026"; $("previewMedia").innerHTML = ""; renderPreview(); });
+    $("btnLoadLive").addEventListener("click", async () => {
+      try { setStatus("Memuat manifest.json..."); const res = await fetch(`${LIVE_MANIFEST_URL}?t=${Date.now()}`); if (!res.ok) throw new Error(`HTTP ${res.status}`); parseManifestJson(await res.json()); setStatus("Berhasil memuat manifest.json live."); }
+      catch (err) { setStatus(`Gagal memuat live: ${err.message}`, true); }
+    });
+    $("fileManifest").addEventListener("change", async (e) => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      try { parseManifestJson(JSON.parse(await f.text())); setStatus(`Dimuat dari ${f.name}`); } catch (err) { setStatus(`JSON tidak valid: ${err.message}`, true); }
+    });
+    const copyText = (id, l) => navigator.clipboard.writeText($(id).textContent).then(() => setStatus(`${l} disalin.`));
+    const downloadJson = (id, name) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([$(id).textContent], {type:"application/json"})); a.download = name; a.click(); URL.revokeObjectURL(a.href); };
+    $("copyManifest").addEventListener("click", () => copyText("outManifest", "manifest.json"));
+    $("copyCaptions").addEventListener("click", () => copyText("outCaptions", "captions.json"));
+    $("dlManifest").addEventListener("click", () => downloadJson("outManifest", "manifest.json"));
+    $("dlCaptions").addEventListener("click", () => downloadJson("outCaptions", "captions.json"));
+    renderAll();
+  </script>
+</body>
+</html>
