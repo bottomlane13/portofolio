@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+<defs><radialGradient id="g"><stop stop-color="#242124"/><stop offset=".72" stop-color="#090909"/><stop offset="1" stop-color="#050505"/></radialGradient><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="1.5"/></filter></defs>
+<circle cx="150" cy="150" r="139" fill="url(#g)" stroke="#eee9e3" stroke-width="5"/><circle cx="150" cy="150" r="127" fill="none" stroke="#eee9e3" stroke-width="1.5" stroke-dasharray="3 5"/>
+<path d="M78 203 L78 96 L104 96 L150 160 L196 96 L222 96 L222 203 L194 203 L194 143 L150 202 L106 143 L106 203Z" fill="none" stroke="#eee9e3" stroke-width="8" stroke-linejoin="miter" filter="url(#rough)"/>
+<path d="M112 222 H188 M126 237 H174" stroke="#c51d3c" stroke-width="3"/><text x="150" y="258" text-anchor="middle" fill="#eee9e3" font-family="Arial,sans-serif" font-weight="700" font-size="17" letter-spacing="4">SIDIQP13</text>
+</svg>
