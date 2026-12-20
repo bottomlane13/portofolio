@@ -5,88 +5,624 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sidiq Prasetyo — Dark Art, Metal Logo, Graphic & Visual Animation</title>
   <style>
-    :root { --bg:#0b0b0d; --panel:#141418; --panel-2:#1b1b21; --line:#2a2a33; --text:#f3f3f5; --muted:#a3a3b0; --accent:#d91c2b; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
-    .topbar { background:#101014; border-bottom:1px solid var(--line); padding:8px 20px; display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:12px; flex-wrap:wrap; }
-    .pill { background:var(--accent); color:#fff; font-weight:700; padding:2px 8px; text-transform:uppercase; letter-spacing:.06em; }
-    .container { max-width:1220px; margin:0 auto; padding:22px 20px 60px; }
-    .header { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; border-bottom:2px solid var(--accent); padding-bottom:14px; }
-    .header h1 { margin:0; font-size:30px; letter-spacing:.05em; text-transform:uppercase; }
-    .header p { margin:4px 0 0; color:var(--muted); font-size:12px; letter-spacing:.12em; text-transform:uppercase; }
-    .actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-    input,textarea,select { background:var(--panel); border:1px solid var(--line); color:var(--text); padding:9px 11px; font-size:13px; font-family:inherit; }
-    button { background:var(--panel-2); border:1px solid var(--line); color:var(--text); padding:9px 13px; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; cursor:pointer; }
-    button.primary,.tabs button.active { background:var(--accent); border-color:var(--accent); color:#fff; }
-    .tabs { display:flex; gap:6px; flex-wrap:wrap; margin:16px 0; border-bottom:1px solid var(--line); padding-bottom:10px; }
-    .section-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:18px 0 10px; }
-    .section-head h2 { margin:0; font-size:16px; text-transform:uppercase; letter-spacing:.08em; border-left:4px solid var(--accent); padding-left:10px; }
-    .status-bar { background:var(--panel); border:1px solid var(--line); padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:12px; color:var(--muted); margin-bottom:16px; }
-    .featured-grid { display:grid; grid-template-columns:1.45fr 1fr; gap:16px; }
-    @media (max-width:900px){ .featured-grid{ grid-template-columns:1fr; } }
-    .hero-card,.side-card,.service-card { background:var(--panel); border:1px solid var(--line); overflow:hidden; }
-    .media-box { position:relative; background:#09090b; aspect-ratio:16/10; display:flex; align-items:center; justify-content:center; overflow:hidden; }
-    .media-box img,.media-box video { width:100%; height:100%; object-fit:cover; display:block; }
-    .hero-body { padding:16px; }
-    .badge { display:inline-block; background:var(--accent); color:#fff; font-size:10px; font-weight:700; padding:3px 7px; text-transform:uppercase; letter-spacing:.06em; margin-right:6px; }
-    .badge.dark { background:#26262f; color:#e4e4ec; }
-    .side-list { display:grid; gap:12px; }
-    .side-card { display:grid; grid-template-columns:150px 1fr; }
-    .side-card .media-box { aspect-ratio:auto; min-height:105px; }
-    .side-body { padding:10px 12px; }
-    .side-body h3 { margin:6px 0 2px; font-size:15px; }
-    .muted { color:var(--muted); font-size:12px; }
-    .services-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
-    @media (max-width:980px){ .services-grid{ grid-template-columns:repeat(2,1fr); } }
-    @media (max-width:560px){ .services-grid{ grid-template-columns:1fr; } }
-    .service-card { padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; }
-    .service-card h3 { margin:4px 0 6px; font-size:14px; text-transform:uppercase; }
-    .service-card ul { margin:0; padding-left:16px; color:var(--muted); font-size:12px; display:grid; gap:4px; }
-    .service-foot { display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--line); padding-top:10px; font-size:11px; color:var(--muted); }
-    .link-btn { color:var(--accent); background:none; border:none; padding:0; font-size:11px; }
-    .modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.78); display:none; align-items:center; justify-content:center; padding:16px; z-index:50; }
-    .modal-backdrop.open { display:flex; }
-    .modal { background:var(--panel); border:1px solid var(--line); width:100%; max-width:560px; padding:20px; }
-    .modal form { display:grid; gap:10px; margin-top:10px; }
-    .modal-foot { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:6px; }
+    :root {
+      --bg: #070708;
+      --sidebar-bg: #050506;
+      --surface: #111115;
+      --surface-2: #18181e;
+      --line: #272730;
+      --text: #f4f4f6;
+      --muted: #a6a6b3;
+      --crimson: #d82336;
+      --crimson-dark: #9e1423;
+      --sidebar-w: 250px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* Fixed Left Sidebar (referensi metal-album.design) */
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--sidebar-w);
+      background: var(--sidebar-bg);
+      border-right: 1px solid #1b1b22;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 40;
+    }
+    .brand-emblem {
+      width: 156px;
+      height: 156px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      border: 2px solid #d4d4dc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      background: radial-gradient(circle, #18181d 0%, #070708 78%);
+    }
+    .brand-emblem .sigil {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .brand-emblem .sub {
+      margin-top: 6px;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .nav-list {
+      display: grid;
+      gap: 4px;
+    }
+    .nav-btn, .nav-sub-btn {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      color: #d6d6de;
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .nav-btn:hover, .nav-btn.active,
+    .nav-sub-btn:hover, .nav-sub-btn.active {
+      color: var(--crimson);
+    }
+    .nav-sub {
+      margin: 2px 0 6px 10px;
+      padding-left: 10px;
+      border-left: 2px solid var(--crimson);
+      display: grid;
+      gap: 2px;
+    }
+    .nav-sub-btn {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      padding: 5px 6px;
+      color: var(--muted);
+    }
+    .sidebar-foot {
+      border-top: 1px solid #1b1b22;
+      padding-top: 14px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .sidebar-foot a {
+      color: var(--crimson);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* Mobile Header */
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: #09090b;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Main Column */
+    .main {
+      margin-left: var(--sidebar-w);
+      min-height: 100vh;
+    }
+
+    /* Hero Split Panel */
+    .hero {
+      position: relative;
+      min-height: 78vh;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-panel {
+      position: relative;
+      overflow: hidden;
+      background: #0d0d10;
+      border-right: 1px solid rgba(255,255,255,0.05);
+    }
+    .hero-panel img, .hero-panel video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.12) saturate(0.85) brightness(0.62);
+      display: block;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(7,7,8,0.45) 0%, rgba(7,7,8,0.88) 78%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px 20px;
+    }
+    .hero-crest {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      border: 3px solid #f4f4f6;
+      background: rgba(8,8,10,0.86);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 40px rgba(0,0,0,0.85);
+    }
+    .hero-crest strong {
+      font-size: 38px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .hero-crest span {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+    .hero h1 {
+      margin: 22px 0 8px;
+      font-size: clamp(28px, 4vw, 48px);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .hero p {
+      margin: 0 0 18px;
+      color: #d6d6de;
+      font-size: 14px;
+      max-width: 640px;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      padding: 11px 18px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn.crimson {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #fff;
+    }
+    .btn.crimson:hover { background: var(--crimson-dark); }
+
+    /* Sections */
+    .section {
+      padding: 54px 36px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+    .section-sub {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 680px;
+    }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .toolbar input {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 9px 12px;
+      font-size: 13px;
+      min-width: 220px;
+    }
+    .sync-strip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* Square Portfolio Grid (referensi halaman /evilraven/) */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 920px) { .work-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .work-grid { grid-template-columns: 1fr; } }
+    .work-card {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .work-card img, .work-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+    .work-card:hover img, .work-card:hover video {
+      transform: scale(1.05);
+      filter: brightness(0.45);
+    }
+    .work-overlay {
+      position: absolute;
+      inset: 0;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: linear-gradient(to top, rgba(7,7,8,0.92) 0%, rgba(7,7,8,0.2) 55%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .work-card:hover .work-overlay { opacity: 1; }
+    .work-cat {
+      display: inline-block;
+      width: fit-content;
+      background: var(--crimson);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      margin-bottom: 6px;
+    }
+    .work-title {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .work-meta {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Timeline Services (referensi halaman /design-and-illustration-services-metal-bands/) */
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 28px;
+      padding-left: 44px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 19px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: var(--crimson);
+    }
+    .tl-item {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 20px 22px;
+    }
+    .tl-dot {
+      position: absolute;
+      left: -44px;
+      top: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--crimson);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+    }
+    .tl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tl-head h3 {
+      margin: 0;
+      font-size: 17px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .tl-item p {
+      margin: 8px 0 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    /* About / Booking Band */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 22px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      width: 100%;
+      max-width: 640px;
+      padding: 22px;
+      max-height: 90vh;
+      overflow: auto;
+    }
+    .modal form { display: grid; gap: 10px; margin-top: 12px; }
+    .modal input, .modal select, .modal textarea {
+      width: 100%;
+      background: #0b0b0e;
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); transition: transform 0.25s ease; }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-bar { display: flex; }
+      .main { margin-left: 0; }
+      .section { padding: 36px 18px; }
+      .hero { grid-template-columns: repeat(2, 1fr); min-height: 62vh; }
+    }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <div><span class="pill">Booking Open</span> Auto-Sync Folder aktif: <code>assets/dark-art/</code>, <code>assets/logo/</code>, <code>assets/graphic/</code>, <code>assets/animation/</code></div>
-    <div id="clock"></div>
+  <div class="mobile-bar">
+    <strong style="letter-spacing:0.12em;text-transform:uppercase;">Sidiq Prasetyo</strong>
+    <div style="display:flex;gap:8px;">
+      <button class="btn crimson" id="btnBookMobile" type="button">Book</button>
+      <button class="btn" id="btnMenuMobile" type="button">Menu</button>
+    </div>
   </div>
-  <div class="container">
-    <header class="header">
-      <div><h1>Sidiq Prasetyo</h1><p>Dark Art • Death Metal Logo • Graphic Design • Visual Animation</p></div>
-      <div class="actions">
-        <input id="searchInput" placeholder="Cari karya, genre, atau tag..." />
-        <button id="btnSearch" type="button">Cari</button>
-        <button id="btnBookTop" class="primary" type="button">Book Now</button>
-        <button id="btnCopyBrief" type="button">Salin Brief</button>
+
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <div class="brand-emblem">
+        <div class="sigil">SP</div>
+        <div class="sub">Dark Art &amp; Logo</div>
       </div>
-    </header>
-    <nav class="tabs" id="categoryTabs">
-      <button data-cat="All" class="active" type="button">All Works</button>
-      <button data-cat="Dark Art" type="button">Dark Art</button>
-      <button data-cat="Logo" type="button">Logo</button>
-      <button data-cat="Graphic Design" type="button">Graphic Design</button>
-      <button data-cat="Visual Animation" type="button">Visual Animation</button>
-    </nav>
-    <div class="section-head"><h2>Featured Archive</h2><button id="btnResetFilter" type="button">Reset Filter</button></div>
-    <div class="status-bar"><span id="syncStatus">Mode: Auto-scan sub-folder assets/* (via manifest/captions/PHP).</span><button id="btnRescan" type="button">Scan Ulang</button></div>
-    <section class="featured-grid" id="archiveGrid"></section>
-    <div class="section-head"><h2>Services &amp; Deliverables</h2><span class="muted">Folder per kategori</span></div>
-    <section class="services-grid">
-      <div class="service-card"><div><div class="muted">assets/dark-art/ • 3 Revisi</div><h3>Dark Art &amp; Album Cover</h3><ul><li>Ilustrasi horor/surealis orisinal</li><li>Siap cetak cover, gatefold &amp; vinyl</li><li>File akhir: JPG, PNG &amp; PSD (300 DPI)</li></ul></div><div class="service-foot"><span>Print Ready</span><button class="link-btn" data-book="Dark Art & Album Cover" type="button">Pesan →</button></div></div>
-      <div class="service-card"><div><div class="muted">assets/logo/ • 3 Revisi</div><h3>Death Metal Logo &amp; Emblem</h3><ul><li>Wordmark brutal, sigil &amp; ikon band</li><li>Revisi di tahap inking &amp; coloring</li><li>File akhir: Vector, JPG &amp; PNG</li></ul></div><div class="service-foot"><span>Vector + PNG</span><button class="link-btn" data-book="Death Metal Logo & Emblem" type="button">Pesan →</button></div></div>
-      <div class="service-card"><div><div class="muted">assets/graphic/ • 3 Revisi</div><h3>Poster &amp; Merch Design</h3><ul><li>Poster gig, flyer &amp; layout kaos/hoodie</li><li>Komposisi siap sablon &amp; sosial media</li><li>File akhir: AI / PDF, JPG &amp; PNG</li></ul></div><div class="service-foot"><span>Merch Ready</span><button class="link-btn" data-book="Poster & Merch Design" type="button">Pesan →</button></div></div>
-      <div class="service-card"><div><div class="muted">assets/animation/ • Loop</div><h3>Visual Animation &amp; Canvas</h3><ul><li>Spotify Canvas, visual stage &amp; teaser</li><li>Gerak sinematik, grain &amp; efek gelap</li><li>File akhir: MP4 / MOV (1080p)</li></ul></div><div class="service-foot"><span>60FPS MP4</span><button class="link-btn" data-book="Visual Animation & Canvas" type="button">Pesan →</button></div></div>
+
+      <nav class="nav-list">
+        <button class="nav-btn active" data-goto="top" type="button">Home</button>
+        <button class="nav-btn" data-goto="who-we-are" type="button">Who We Are</button>
+        <button class="nav-btn" data-goto="our-services" type="button">Our Services</button>
+        <button class="nav-btn" data-goto="our-work" type="button">Our Work</button>
+        <div class="nav-sub" id="sidebarCategories">
+          <button class="nav-sub-btn active" data-cat="All" type="button">All Works</button>
+          <button class="nav-sub-btn" data-cat="Dark Art" type="button">Dark Art</button>
+          <button class="nav-sub-btn" data-cat="Logo" type="button">Metal Logo</button>
+          <button class="nav-sub-btn" data-cat="Graphic Design" type="button">Graphic / Merch</button>
+          <button class="nav-sub-btn" data-cat="Visual Animation" type="button">Animation</button>
+        </div>
+        <button class="nav-btn" id="btnOpenBookSide" type="button">Booking / Contact</button>
+      </nav>
+    </div>
+
+    <div class="sidebar-foot">
+      <div><strong>Booking Open</strong> • <span id="clock"></span></div>
+      <div style="margin-top:6px;">
+        <a href="admin.html">Admin Katalog</a> •
+        <a href="#" id="btnCopyBriefSide">Salin Brief</a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="top">
+    <section class="hero">
+      <div class="hero-panel" id="heroPanel0"></div>
+      <div class="hero-panel" id="heroPanel1"></div>
+      <div class="hero-panel" id="heroPanel2"></div>
+      <div class="hero-panel" id="heroPanel3"></div>
+      <div class="hero-overlay">
+        <div class="hero-crest">
+          <strong>SP</strong>
+          <span>Metal &amp; Dark Art</span>
+        </div>
+        <h1>Sidiq Prasetyo</h1>
+        <p>Album artwork, brutal death metal logos, merch &amp; layout graphics, serta visual loop animation untuk band dan label.</p>
+        <div class="hero-cta">
+          <button class="btn crimson" id="btnBookHero" type="button">Get In Touch</button>
+          <button class="btn" data-goto="our-work" type="button">Explore Works</button>
+        </div>
+      </div>
     </section>
+
+    <section class="section" id="our-work">
+      <div class="section-top">
+        <div>
+          <h2 class="section-title">Our Work</h2>
+          <p class="section-sub">Arsip otomatis dari <code>assets/manifest.json</code> &amp; <code>assets/captions.json</code> (fallback <code>scan-assets.php</code>).</p>
+        </div>
+        <div class="toolbar" style="margin:0;">
+          <input id="searchInput" placeholder="Cari judul, genre, tag..." />
+          <button class="btn" id="btnResetFilter" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="sync-strip">
+        <span id="syncStatus">Memuat katalog...</span>
+        <button class="btn" id="btnRescan" type="button" style="padding:6px 11px;">Scan Ulang</button>
+      </div>
+
+      <div class="work-grid" id="workGrid"></div>
+    </section>
+
+    <section class="section" id="our-services">
+      <div class="section-top">
+        <div>
+          <h2 class="section-title">Our Services</h2>
+          <p class="section-sub">Alur pengerjaan terstruktur dari konsep kasar hingga file siap cetak atau rilis.</p>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot">01</div>
+          <div class="tl-head">
+            <h3>Dark Art &amp; Full Album Artwork</h3>
+            <button class="btn crimson" data-book="Dark Art & Album Cover" type="button">Pesan</button>
+          </div>
+          <p>Ilustrasi horor/surealis orisinal untuk cover, gatefold, vinyl, dan booklet. Deliverable: JPG, PNG &amp; PSD (300 DPI).</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">02</div>
+          <div class="tl-head">
+            <h3>Death Metal Logo &amp; Sigil</h3>
+            <button class="btn crimson" data-book="Death Metal Logo & Emblem" type="button">Pesan</button>
+          </div>
+          <p>Wordmark ekstrem, emblem band, dan ikon rilis dengan revisi di tahap inking/coloring. Deliverable: Vector, JPG &amp; PNG.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">03</div>
+          <div class="tl-head">
+            <h3>T-Shirts, Posters &amp; Merch Layout</h3>
+            <button class="btn crimson" data-book="Poster & Merch Design" type="button">Pesan</button>
+          </div>
+          <p>Desain kaos, hoodie, flyer tur, dan komposisi siap sablon. Deliverable: AI / PDF, JPG &amp; PNG.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">04</div>
+          <div class="tl-head">
+            <h3>Lyric Videos &amp; Visual Loops</h3>
+            <button class="btn crimson" data-book="Visual Animation & Canvas" type="button">Pesan</button>
+          </div>
+          <p>Spotify Canvas, stage backdrop, dan teaser animasi ber-grain. Deliverable: MP4 / MOV (1080p).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="who-we-are">
+      <div class="two-col">
+        <div class="panel">
+          <h2 class="section-title" style="font-size:20px;">Who We Are</h2>
+          <p class="section-sub" style="margin-top:10px;">
+            Studio ilustrasi independen yang fokus pada estetika gelap, anatomi surealis, tipografi ekstrem, dan tata letak rilis fisik maupun digital.
+          </p>
+        </div>
+        <div class="panel">
+          <h2 class="section-title" style="font-size:20px;">Commission &amp; Booking</h2>
+          <p class="section-sub" style="margin-top:10px;">
+            Kirim brief konsep, target rilis, dan format cetak/animasi langsung ke email via FormSubmit (dengan fallback <code>mailto</code>).
+          </p>
+          <div style="margin-top:14px;">
+            <button class="btn crimson" id="btnBookSection" type="button">Buka Form Booking</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Karya -->
+  <div class="modal-backdrop" id="workModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong id="wmTitle" style="text-transform:uppercase;letter-spacing:0.08em;"></strong>
+        <button class="btn" id="btnCloseWorkModal" type="button">Tutup</button>
+      </div>
+      <div id="wmMedia" style="margin-top:12px;background:#08080a;border:1px solid var(--line);"></div>
+      <div id="wmMeta" style="margin-top:10px;font-size:12px;color:var(--muted);"></div>
+      <p id="wmDesc" style="margin:8px 0 14px;line-height:1.55;font-size:13px;"></p>
+      <button class="btn crimson" id="wmBookThis" type="button">Pesan Konsep Serupa</button>
+    </div>
   </div>
+
+  <!-- Modal Booking -->
   <div class="modal-backdrop" id="bookingModal">
     <div class="modal">
-      <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="text-transform:uppercase;letter-spacing:.06em;">Booking Commission</strong><button id="btnCloseModal" type="button">Tutup</button></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="text-transform:uppercase;letter-spacing:0.08em;">Booking Commission</strong>
+        <button class="btn" id="btnCloseBookModal" type="button">Tutup</button>
+      </div>
       <form id="bookingForm">
         <input name="name" placeholder="Nama / Band / Label" required />
         <input name="email" type="email" placeholder="Email balasan" required />
@@ -97,70 +633,211 @@
           <option value="Visual Animation & Canvas">Visual Animation &amp; Canvas</option>
         </select>
         <textarea name="brief" rows="4" placeholder="Detail konsep, deadline, ukuran cetak/durasi..." required></textarea>
-        <div class="modal-foot"><span class="muted" id="bookingFeedback"></span><button class="primary" type="submit">Kirim Booking</button></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span id="bookingFeedback" style="font-size:12px;color:var(--muted);"></span>
+          <button class="btn crimson" type="submit">Kirim Booking</button>
+        </div>
       </form>
     </div>
   </div>
+
   <script>
     const BOOKING_CONFIG = { emailTujuan: "ganti-dengan-email-kamu@example.com" };
-    const FOLDER_TO_CATEGORY = { "dark-art":"Dark Art", "logo":"Logo", "graphic":"Graphic Design", "animation":"Visual Animation" };
-    let works = [], activeCategory = "All", searchQuery = "";
+    const FOLDER_TO_CATEGORY = {
+      "dark-art": "Dark Art",
+      "logo": "Logo",
+      "graphic": "Graphic Design",
+      "animation": "Visual Animation"
+    };
+
+    let works = [];
+    let activeCategory = "All";
+    let searchQuery = "";
+    let selectedWork = null;
+
     const $ = (id) => document.getElementById(id);
+    const isVideo = (p) => /\.(mp4|webm|mov)$/i.test(p);
     const humanize = (p) => p.split("/").pop().replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
     const detectCategory = (p) => FOLDER_TO_CATEGORY[p.split("/")[1]] || "Dark Art";
-    const isVideo = (p) => /\.(mp4|webm|mov)$/i.test(p);
-    async function loadManifest() {
-      const ts = Date.now(); let manifest = null, captions = {}, sourceLabel = "manifest.json";
-      try { const res = await fetch(`assets/manifest.json?t=${ts}`, { cache:"no-store" }); if (res.ok) manifest = await res.json(); } catch (_) {}
-      if (!manifest) { try { const res = await fetch(`scan-assets.php?t=${ts}`, { cache:"no-store" }); if (res.ok) { manifest = await res.json(); sourceLabel = "scan-assets.php"; } } catch (_) {} }
-      try { const res = await fetch(`assets/captions.json?t=${ts}`, { cache:"no-store" }); if (res.ok) captions = await res.json(); } catch (_) {}
-      if (!manifest || !Array.isArray(manifest.files) || manifest.files.length === 0) {
-        works = []; $("syncStatus").textContent = "Mode: Fallback kosong — upload file ke assets/* dan manifest.json."; renderWorks(); return;
-      }
-      const metaMap = { ...(manifest.meta||{}), ...(manifest.items||{}), ...(captions||{}) };
-      works = manifest.files.map((path, idx) => {
-        const m = metaMap[path] || {};
-        return { id:idx, path, category:detectCategory(path), title:m.title || humanize(path), date:m.date || "Desember 2026", badge:m.badge || (isVideo(path) ? "MOTION" : "300 DPI"), tags:Array.isArray(m.tags) ? m.tags : [], description:m.description || `Karya arsip pada ${path}.` };
-      });
-      $("syncStatus").textContent = `Auto-Sync aktif dari ${sourceLabel} (${works.length} karya).`;
-      renderWorks();
-    }
-    function renderWorks() {
-      const q = searchQuery.trim().toLowerCase();
-      const filtered = works.filter((w) => (activeCategory === "All" || w.category === activeCategory) && (!q || `${w.title} ${w.category} ${w.description} ${w.tags.join(" ")}`.toLowerCase().includes(q)));
-      const grid = $("archiveGrid");
-      if (filtered.length === 0) { grid.innerHTML = `<div class="hero-card"><div class="hero-body">Belum ada karya untuk filter ini.</div></div>`; return; }
-      const [hero, ...rest] = filtered;
-      const mediaHtml = (w) => isVideo(w.path) ? `<video src="${w.path}" muted loop autoplay playsinline controls></video>` : `<img src="${w.path}" alt="${w.title}" loading="lazy" />`;
-      grid.innerHTML = `<article class="hero-card"><div class="media-box">${mediaHtml(hero)}</div><div class="hero-body"><span class="badge">${hero.category}</span>${hero.badge ? `<span class="badge dark">${hero.badge}</span>` : ""}<h3 style="margin:10px 0 6px;font-size:24px;text-transform:uppercase;">${hero.title}</h3><div class="muted" style="margin-bottom:8px;">${hero.date}${hero.tags.length ? " • " + hero.tags.join(", ") : ""}</div><p style="margin:0;color:#d6d6df;line-height:1.5;">${hero.description}</p></div></article><div class="side-list">${rest.map((w) => `<article class="side-card"><div class="media-box">${mediaHtml(w)}</div><div class="side-body"><span class="badge">${w.category}</span>${w.badge ? `<span class="badge dark">${w.badge}</span>` : ""}<h3>${w.title}</h3><div class="muted">${w.date}</div></div></article>`).join("")}</div>`;
-    }
-    $("categoryTabs").addEventListener("click", (e) => { const btn = e.target.closest("button[data-cat]"); if (!btn) return; activeCategory = btn.dataset.cat; document.querySelectorAll("#categoryTabs button").forEach((b) => b.classList.toggle("active", b === btn)); renderWorks(); });
-    $("btnSearch").addEventListener("click", () => { searchQuery = $("searchInput").value; renderWorks(); });
-    $("searchInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { searchQuery = $("searchInput").value; renderWorks(); } });
-    $("btnResetFilter").addEventListener("click", () => { activeCategory = "All"; searchQuery = ""; $("searchInput").value = ""; document.querySelectorAll("#categoryTabs button").forEach((b) => b.classList.toggle("active", b.dataset.cat === "All")); renderWorks(); });
-    $("btnRescan").addEventListener("click", loadManifest);
-    const openBooking = (s) => { if (s) $("bookingService").value = s; $("bookingFeedback").textContent = ""; $("bookingModal").classList.add("open"); };
-    $("btnBookTop").addEventListener("click", () => openBooking());
-    document.querySelectorAll("[data-book]").forEach((b) => b.addEventListener("click", () => openBooking(b.dataset.book)));
-    $("btnCloseModal").addEventListener("click", () => $("bookingModal").classList.remove("open"));
-    $("btnCopyBrief").addEventListener("click", () => navigator.clipboard.writeText("Brief Commission: [Nama/Band] | Layanan: Dark Art / Logo / Graphic / Animation | Deadline: | Referensi:").then(() => alert("Template brief disalin.")));
-    $("bookingForm").addEventListener("submit", async (e) => {
-      e.preventDefault(); const payload = Object.fromEntries(new FormData(e.target).entries()); $("bookingFeedback").textContent = "Mengirim...";
-      try {
-        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(BOOKING_CONFIG.emailTujuan)}`, { method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(payload) });
-        if (!res.ok) throw new Error("FormSubmit gagal");
-        $("bookingFeedback").textContent = "Terkirim! Cek email untuk konfirmasi pertama kali."; e.target.reset();
-      } catch (_) {
-        window.location.href = `mailto:${BOOKING_CONFIG.emailTujuan}?subject=${encodeURIComponent(`Booking: ${payload.service} - ${payload.name}`)}&body=${encodeURIComponent(`Nama: ${payload.name}
-Email: ${payload.email}
-Layanan: ${payload.service}
 
-Brief:
-${payload.brief}`)}`;
+    async function loadManifest() {
+      const ts = Date.now();
+      let manifest = null, captions = {}, source = "manifest.json";
+      try { const r = await fetch(`assets/manifest.json?t=${ts}`, { cache: "no-store" }); if (r.ok) manifest = await r.json(); } catch (_) {}
+      if (!manifest) {
+        try { const r = await fetch(`scan-assets.php?t=${ts}`, { cache: "no-store" }); if (r.ok) { manifest = await r.json(); source = "scan-assets.php"; } } catch (_) {}
+      }
+      try { const r = await fetch(`assets/captions.json?t=${ts}`, { cache: "no-store" }); if (r.ok) captions = await r.json(); } catch (_) {}
+
+      if (!manifest || !Array.isArray(manifest.files) || manifest.files.length === 0) {
+        works = [];
+        $("syncStatus").textContent = "Manifest kosong — upload karya ke assets/* lalu perbarui assets/manifest.json.";
+        renderHeroPanels();
+        renderGrid();
+        return;
+      }
+
+      const metaMap = { ...(manifest.meta || {}), ...(manifest.items || {}), ...(captions || {}) };
+      works = manifest.files.map((path, i) => {
+        const m = metaMap[path] || {};
+        return {
+          id: i,
+          path,
+          category: detectCategory(path),
+          title: m.title || humanize(path),
+          date: m.date || "Desember 2026",
+          badge: m.badge || (isVideo(path) ? "MOTION" : "300 DPI"),
+          tags: Array.isArray(m.tags) ? m.tags : [],
+          description: m.description || `Karya arsip pada ${path}.`
+        };
+      });
+
+      $("syncStatus").textContent = `Auto-Sync aktif dari ${source} (${works.length} karya).`;
+      renderHeroPanels();
+      renderGrid();
+    }
+
+    function renderHeroPanels() {
+      for (let i = 0; i < 4; i++) {
+        const el = $(`heroPanel${i}`);
+        const w = works[i % Math.max(works.length, 1)];
+        if (!w) { el.innerHTML = ""; continue; }
+        el.innerHTML = isVideo(w.path)
+          ? `<video src="${w.path}" muted loop autoplay playsinline></video>`
+          : `<img src="${w.path}" alt="${w.title}" />`;
+      }
+    }
+
+    function renderGrid() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = works.filter((w) => {
+        const catOk = activeCategory === "All" || w.category === activeCategory;
+        const hay = `${w.title} ${w.category} ${w.description} ${w.tags.join(" ")}`.toLowerCase();
+        return catOk && (!q || hay.includes(q));
+      });
+
+      const grid = $("workGrid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="panel" style="grid-column:1/-1;">Belum ada karya untuk filter ini.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((w, idx) => `
+        <article class="work-card" data-idx="${idx}">
+          ${isVideo(w.path)
+            ? `<video src="${w.path}" muted loop autoplay playsinline></video>`
+            : `<img src="${w.path}" alt="${w.title}" loading="lazy" />`}
+          <div class="work-overlay">
+            <span class="work-cat">${w.category}</span>
+            <h3 class="work-title">${w.title}</h3>
+            <div class="work-meta">${w.date}${w.badge ? ` • ${w.badge}` : ""}</div>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".work-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const w = filtered[Number(card.dataset.idx)];
+          if (!w) return;
+          selectedWork = w;
+          $("wmTitle").textContent = w.title;
+          $("wmMedia").innerHTML = isVideo(w.path)
+            ? `<video src="${w.path}" controls autoplay loop style="width:100%;max-height:60vh;display:block;"></video>`
+            : `<img src="${w.path}" alt="${w.title}" style="width:100%;max-height:60vh;object-fit:contain;display:block;" />`;
+          $("wmMeta").textContent = `${w.category} • ${w.date}${w.tags.length ? " • " + w.tags.join(", ") : ""}`;
+          $("wmDesc").textContent = w.description;
+          $("workModal").classList.add("open");
+        });
+      });
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll("#sidebarCategories .nav-sub-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.cat === cat);
+      });
+      renderGrid();
+      $("our-work").scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.querySelectorAll("#sidebarCategories .nav-sub-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        setCategory(b.dataset.cat);
+        $("sidebar").classList.remove("open");
+      });
+    });
+
+    document.querySelectorAll("[data-goto]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = $(btn.dataset.goto);
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+        $("sidebar").classList.remove("open");
+      });
+    });
+
+    $("searchInput").addEventListener("input", (e) => { searchQuery = e.target.value; renderGrid(); });
+    $("btnResetFilter").addEventListener("click", () => {
+      activeCategory = "All";
+      searchQuery = "";
+      $("searchInput").value = "";
+      document.querySelectorAll("#sidebarCategories .nav-sub-btn").forEach((b) => b.classList.toggle("active", b.dataset.cat === "All"));
+      renderGrid();
+    });
+    $("btnRescan").addEventListener("click", loadManifest);
+
+    $("btnCloseWorkModal").addEventListener("click", () => $("workModal").classList.remove("open"));
+    $("wmBookThis").addEventListener("click", () => {
+      const catMap = {
+        "Dark Art": "Dark Art & Album Cover",
+        "Logo": "Death Metal Logo & Emblem",
+        "Graphic Design": "Poster & Merch Design",
+        "Visual Animation": "Visual Animation & Canvas"
+      };
+      $("workModal").classList.remove("open");
+      openBooking(catMap[selectedWork?.category] || "Dark Art & Album Cover");
+    });
+
+    function openBooking(serviceName) {
+      if (serviceName) $("bookingService").value = serviceName;
+      $("bookingFeedback").textContent = "";
+      $("bookingModal").classList.add("open");
+    }
+    ["btnOpenBookSide", "btnBookHero", "btnBookMobile", "btnBookSection"].forEach((id) => {
+      $(id)?.addEventListener("click", () => { $("sidebar").classList.remove("open"); openBooking(); });
+    });
+    document.querySelectorAll("[data-book]").forEach((b) => b.addEventListener("click", () => openBooking(b.dataset.book)));
+    $("btnCloseBookModal").addEventListener("click", () => $("bookingModal").classList.remove("open"));
+    $("btnMenuMobile").addEventListener("click", () => $("sidebar").classList.toggle("open"));
+
+    $("btnCopyBriefSide").addEventListener("click", (e) => {
+      e.preventDefault();
+      navigator.clipboard.writeText("Brief Commission: [Nama/Band] | Layanan: Dark Art / Logo / Graphic / Animation | Deadline: | Referensi:").then(() => alert("Template brief disalin."));
+    });
+
+    $("bookingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = Object.fromEntries(new FormData(e.target).entries());
+      $("bookingFeedback").textContent = "Mengirim...";
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(BOOKING_CONFIG.emailTujuan)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("FormSubmit gagal");
+        $("bookingFeedback").textContent = "Terkirim! Cek email untuk konfirmasi pertama kali.";
+        e.target.reset();
+      } catch (_) {
+        window.location.href = `mailto:${BOOKING_CONFIG.emailTujuan}?subject=${encodeURIComponent(`Booking: ${payload.service} - ${payload.name}`)}&body=${encodeURIComponent(`Nama: ${payload.name}\nEmail: ${payload.email}\nLayanan: ${payload.service}\n\nBrief:\n${payload.brief}`)}`;
         $("bookingFeedback").textContent = "Membuka aplikasi email (fallback).";
       }
     });
-    setInterval(() => { $("clock").textContent = new Date().toLocaleString("id-ID", { weekday:"long", day:"numeric", month:"long", year:"numeric" }); }, 1000);
+
+    function tickClock() {
+      $("clock").textContent = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+    }
+    tickClock();
+    setInterval(tickClock, 60000);
     loadManifest();
   </script>
 </body>
