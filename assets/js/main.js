@@ -119,5 +119,8 @@ document.addEventListener('DOMContentLoaded', () => {
       formNote.textContent = 'Your email app should open with the brief filled in. Review it and press Send to submit your inquiry.';
       formNote.classList.remove('warning');
     }
-  });
+document.addEventListener("click", (event) => {
+  const card = event.target.closest(".premade-card[data-href]");
+  if (!card || event.target.closest("a, button")) return;
+  window.location.href = card.dataset.href;
 });
