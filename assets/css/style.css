@@ -1,4 +1,4 @@
-buat dan tata agar lebih mudah di edit :root{--black:#080808;--black-soft:#0d0d0e;--panel:#111113;--panel-2:#171719;--white:#eee9e3;--muted:#96918c;--dim:#68635f;--red:#c51d3c;--red-bright:#ed294c;--line:rgba(238,233,227,.14);--serif:Georgia,'Times New Roman',serif;--display:'Barlow Condensed','Arial Narrow',Impact,sans-serif;--body:'Inter',Arial,sans-serif;--mono:'IBM Plex Mono',Consolas,monospace;--side:248px;--ease:cubic-bezier(.22,.61,.36,1)}
+:root{--black:#080808;--black-soft:#0d0d0e;--panel:#111113;--panel-2:#171719;--white:#eee9e3;--muted:#96918c;--dim:#68635f;--red:#c51d3c;--red-bright:#ed294c;--line:rgba(238,233,227,.14);--serif:Georgia,'Times New Roman',serif;--display:'Barlow Condensed','Arial Narrow',Impact,sans-serif;--body:'Inter',Arial,sans-serif;--mono:'IBM Plex Mono',Consolas,monospace;--side:248px;--ease:cubic-bezier(.22,.61,.36,1)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:28px}
 section[id]{scroll-margin-top:24px}
