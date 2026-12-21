@@ -108,3 +108,21 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('deliverables-list').innerHTML = data.deliverables.map((item) => `<li>${item}</li>`).join('');
   document.getElementById('mockup-grid').innerHTML = data.mocks.map((mock, index) => `<article class="mockup-card"><div class="mockup-card-head"><span>${mock.label}</span><b>0${index + 1}</b></div>${buildMockup(mock.kind, data.image, data.plainTitle)}<h3>${mock.title}</h3></article>`).join('');
 });
+"the-abyssal-form": {
+    title: "THE ABYSSAL FORM",
+    category: "PRE-MADE 001 / DARK DEATH METAL",
+    image: "assets/images/art-07.svg",
+    status: "Available for exclusive licensing",
+    summary: "Original pre-made cover illustration ready for customization with band logo, typography, and full packaging layout.",
+    ctaLabel: "License The Abyssal Form",
+    ctaHref: "#contact"
+  },
+  "altar-of-ash": {
+    title: "ALTAR OF ASH",
+    category: "PRE-MADE 002 / BLACKENED METAL",
+    image: "assets/images/art-08.svg",
+    status: "Available for exclusive licensing",
+    summary: "Atmospheric pre-made artwork suited for LP, digipak, cassette J-card, and promotional campaign assets.",
+    ctaLabel: "License Altar of Ash",
+    ctaHref: "#contact"
+  }
